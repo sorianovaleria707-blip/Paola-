@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años — Paola Yatziry Soriano Ruiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #f7f1ff;
+      --bg-2: #ede0ff;
+      --bg-3: #e3d0ff;
+      --accent: #8b5cf6;
+      --accent-deep: #6d28d9;
+      --accent-soft: #c4b5fd;
+      --gold: #c99b3b;
+      --gold-light: #f3dc9b;
+      --text: #2e1f47;
+      --muted: #685687;
+      --card: rgba(255, 255, 255, 0.72);
+      --border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 18px 45px rgba(109, 40, 217, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(216, 180, 254, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(196, 181, 253, 0.5), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(243, 220, 155, 0.28), transparent 50%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating sparkles & butterflies */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -40px;
+      font-size: 16px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(24deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Tap burst sparkles */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 18px;
+      transform: translate(-50%, -50%);
+      animation: popFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      60% {
+        opacity: 1;
+        transform: translate(-50%, calc(-50% - 28px)) scale(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% - 46px)) scale(0.8);
+      }
+    }
+
+    /* Welcome Envelope Overlay */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(233, 213, 255, 0.96), rgba(216, 180, 254, 0.92)),
+        linear-gradient(150deg, #f5eeff, #decbff);
+      backdrop-filter: blur(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
+    }
+
+    .envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(167, 139, 250, 0.45);
+      border-radius: 32px;
+      padding: 38px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(109, 40, 217, 0.18);
+      position: relative;
+    }
+
+    .butterfly-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f3e8ff, #ddd6fe);
+      border: 2px solid rgba(201, 155, 59, 0.45);
+      font-size: 32px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.2);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 10px 24px rgba(139, 92, 246, 0.2);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 14px 30px rgba(139, 92, 246, 0.34);
+      }
+    }
+
+    .envelope-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      margin-bottom: 8px;
+    }
+
+    .envelope-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 48px;
+      line-height: 1.05;
+      color: var(--accent-deep);
+      margin-bottom: 10px;
+    }
+
+    .envelope-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .open-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #9333ea 100%);
+      box-shadow: 0 12px 26px rgba(109, 40, 217, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(109, 40, 217, 0.4);
+    }
+
+    .open-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Sound toggle button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      color: var(--accent-deep);
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 18px 72px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 40px 24px 36px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(245, 236, 255, 0.78) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -65px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(201, 155, 59, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background: rgba(237, 233, 254, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .crown-icon {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .xv-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .festejada-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(46px, 11vw, 68px);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 55%, #b68427 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(243, 220, 155, 0.22));
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* Countdown */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .count-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 20px;
+      padding: 16px 8px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.07);
+    }
+
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 6vw, 34px);
+      font-weight: 700;
+      color: var(--accent-deep);
+      line-height: 1.1;
+    }
+
+    .count-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Parents & Godparents */
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .people-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .people-role {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .people-names {
+      font-family: 'Playfair Display', serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    /* Events & Maps */
+    .events-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .event-item {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 22px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background: #f3e8ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .event-time {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold);
+    }
+
+    .event-place {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .event-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      box-shadow: 0 8px 18px rgba(109, 40, 217, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .map-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(109, 40, 217, 0.34);
+    }
+
+    .cal-btn {
+      width: 100%;
+      margin-top: 16px;
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--accent-deep);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .cal-btn:hover {
+      background: #f3e8ff;
+      transform: translateY(-1px);
+    }
+
+    /* Wishes Wall */
+    .wish-form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .wish-input,
+    .wish-textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 12px 15px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wish-input:focus,
+    .wish-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+    }
+
+    .wish-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .wish-submit {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #9333ea, #6d28d9);
+      box-shadow: 0 10px 22px rgba(109, 40, 217, 0.26);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .wish-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    .wishes-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .wish-item {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .wish-author {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--accent-deep);
+      margin-bottom: 4px;
+    }
+
+    .wish-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .people-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
+
+      .music-btn span.label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient floating icons -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Music toggle -->
+  <button class="music-btn" id="musicToggle" type="button" aria-label="Activar o pausar música">
+    <span id="musicIcon">🎵</span>
+    <span class="label" id="musicLabel">Música</span>
+  </button>
+
+  <!-- Interactive Envelope Screen -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope-box">
+      <div class="butterfly-badge">🦋</div>
+      <div class="envelope-kicker">Una historia llena de magia</div>
+      <h1 class="envelope-title">Paola Yatziry</h1>
+      <p class="envelope-sub">
+        Toca para abrir esta invitación muy especial y celebrar juntos mis <strong>XV Años</strong>.
+      </p>
+      <button class="open-btn" id="openInviteBtn" type="button">
+        ✨ Abrir invitación ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main class="container">
+    <!-- Hero Card -->
+    <section class="card hero visible">
+      <span class="pill-tag">26 de Diciembre de 2026</span>
+      <span class="crown-icon" aria-hidden="true">👑</span>
+      <div class="xv-mark">Mis XV Años</div>
+      <h2 class="festejada-name">Paola Yatziry Soriano Ruiz</h2>
+      <p class="hero-quote">
+        “Hoy comienza un capítulo inolvidable lleno de sueños, alegría y magia; me encantará compartir este día tan especial contigo.”
+      </p>
+      <div class="date-badge">
+        <span>💜</span>
+        <span>Sábado 26 · Diciembre · 2026</span>
+      </div>
+    </section>
+
+    <!-- Countdown Card -->
+    <section class="card" id="countdownCard">
+      <h3 class="section-title">Cuenta Regresiva</h3>
+      <p class="section-subtitle">Falta muy poco para comenzar la celebración</p>
+      <div class="countdown-grid">
+        <div class="count-box">
+          <div class="count-num" id="days">00</div>
+          <div class="count-label">Días</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="hours">00</div>
+          <div class="count-label">Horas</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="minutes">00</div>
+          <div class="count-label">Minutos</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="seconds">00</div>
+          <div class="count-label">Segundos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parents & Godparents Card -->
+    <section class="card" id="familyCard">
+      <h3 class="section-title">Con la bendición de</h3>
+      <p class="section-subtitle">Quienes me acompañan e iluminan cada paso</p>
+      <div class="people-grid">
+        <div class="people-box">
+          <div class="people-role">Mis Padres</div>
+          <div class="people-names">
+            Ana Laura Ruiz Alfaro<br />
+            Juan Carlos Soriano Barrera
+          </div>
+        </div>
+        <div class="people-box">
+          <div class="people-role">Mis Padrinos</div>
+          <div class="people-names">
+            Lorenza Barrera Miguel<br />
+            Juan Soriano Gil
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Itinerary & Locations Card -->
+    <section class="card" id="eventsCard">
+      <h3 class="section-title">Itinerario y Ubicaciones</h3>
+      <p class="section-subtitle">Toca el botón de mapa para ver cómo llegar</p>
+      <div class="events-list">
+        <div class="event-item">
+          <div class="event-top">
+            <span class="event-badge">⛪ Ceremonia Religiosa</span>
+            <span class="event-time">3:00 PM</span>
+          </div>
+          <div class="event-place">Parroquia Santiago Apóstol</div>
+          <div class="event-desc">Puerto, Coyotepec · 26 de diciembre de 2026</div>
+          <div class="btn-row">
+            <a class="map-btn" href="https://maps.app.goo.gl/iv8U1aUx9ARjBKiU9" target="_blank" rel="noopener noreferrer">
+              📍 Ver ubicación de la Misa
+            </a>
+          </div>
+        </div>
+
+        <div class="event-item">
+          <div class="event-top">
+            <span class="event-badge">✨ Recepción</span>
+            <span class="event-time">5:00 PM</span>
+          </div>
+          <div class="event-place">Celebración de XV Años</div>
+          <div class="event-desc">Acompáñanos a festejar esta noche mágica · 26 de diciembre de 2026</div>
+          <div class="btn-row">
+            <a class="map-btn" href="https://maps.app.goo.gl/er9NULRzSEZovBe2A" target="_blank" rel="noopener noreferrer">
+              📍 Ver ubicación de la Recepción
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <button class="cal-btn" id="downloadIcsBtn" type="button">
+        📅 Guardar fecha en mi calendario (.ics)
+      </button>
+    </section>
+
+    <!-- Wishes Wall Card -->
+    <section class="card" id="wishesCard">
+      <h3 class="section-title">Muro de Buenos Deseos</h3>
+      <p class="section-subtitle">Déjale un mensaje bonito a Paola Yatziry</p>
+
+      <form class="wish-form" id="wishForm">
+        <input
+          class="wish-input"
+          id="wishName"
+          type="text"
+          placeholder="Tu nombre"
+          required
+          maxlength="60"
+        />
+        <textarea
+          class="wish-textarea"
+          id="wishMessage"
+          placeholder="Escribe tus buenos deseos para sus XV años..."
+          required
+          maxlength="280"
+        ></textarea>
+        <button class="wish-submit" type="submit">💜 Publicar deseo</button>
+      </form>
+
+      <div class="wishes-list" id="wishesList">
+        <div class="wish-item">
+          <div class="wish-author">Con todo cariño</div>
+          <div class="wish-text">¡Muchas felicidades en tus XV años, Paola Yatziry! Que este nuevo año esté lleno de sonrisas, sueños cumplidos y momentos mágicos.</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">XV Años de Paola Yatziry Soriano Ruiz · 26 de Diciembre de 2026</p>
+  </main>
+
+  <script>
+    // Floating ambient elements
+    const ambientLayer = document.getElementById('ambientLayer');
+    const symbols = ['✨', '🦋', '💜', '🌸', '✦'];
+    for (let i = 0; i < 16; i++) {
+      const span = document.createElement('span');
+      span.className = 'floater';
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (9 + Math.random() * 9) + 's';
+      span.style.animationDelay = (-Math.random() * 12) + 's';
+      span.style.fontSize = (14 + Math.random() * 10) + 'px';
+      ambientLayer.appendChild(span);
+    }
+
+    // Tap sparkle effect
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a, input, textarea')) return;
+      const spark = document.createElement('span');
+      spark.className = 'tap-sparkle';
+      spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      spark.style.left = e.clientX + 'px';
+      spark.style.top = e.clientY + 'px';
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 880);
+    });
+
+    // Gentle music-box synthesizer using Web Audio API
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    const notes = [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33];
+    let noteIdx = 0;
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.15);
+    }
+
+    function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      clearInterval(musicTimer);
+      isPlaying = true;
+      updateMusicButton();
+      playChime(notes[noteIdx % notes.length]);
+      noteIdx++;
+      musicTimer = setInterval(() => {
+        playChime(notes[noteIdx % notes.length]);
+        noteIdx++;
+      }, 650);
+    }
+
+    function stopMusic() {
+      clearInterval(musicTimer);
+      isPlaying = false;
+      updateMusicButton();
+    }
+
+    function updateMusicButton() {
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+      icon.textContent = isPlaying ? '🎶' : '🔇';
+      label.textContent = isPlaying ? 'Pausar' : 'Música';
+    }
+
+    document.getElementById('musicToggle').addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // Open envelope
+    const overlay = document.getElementById('envelopeOverlay');
+    document.getElementById('openInviteBtn').addEventListener('click', () => {
+      overlay.classList.add('opened');
+      startMusic();
+      revealVisibleCards();
+    });
+
+    // Scroll reveal
+    const cards = document.querySelectorAll('.card');
+    function revealVisibleCards() {
+      const triggerBottom = window.innerHeight * 0.92;
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < triggerBottom) {
+          card.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealVisibleCards, { passive: true });
+    revealVisibleCards();
+
+    // Countdown to Dec 26, 2026 at 3:00 PM
+    const targetDate = new Date(2026, 11, 26, 15, 0, 0).getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Download calendar (.ics)
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//XV Paola Yatziry//ES',
+        'BEGIN:VEVENT',
+        'UID:xv-paola-yatziry-20261226@invitacion',
+        'DTSTAMP:20261206T120000Z',
+        'DTSTART:20261226T150000',
+        'DTEND:20261226T230000',
+        'SUMMARY:XV Años de Paola Yatziry Soriano Ruiz',
+        'LOCATION:Parroquia Santiago Apóstol (Puerto, Coyotepec) y Recepción',
+        'DESCRIPTION:Misa 3:00 PM en Parroquia Santiago Apóstol (Puerto, Coyotepec) y Recepción 5:00 PM.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('
+');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'XV-Paola-Yatziry.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Wishes wall
+    const wishForm = document.getElementById('wishForm');
+    const wishesList = document.getElementById('wishesList');
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('wishName');
+      const msgInput = document.getElementById('wishMessage');
+      const name = nameInput.value.trim();
+      const msg = msgInput.value.trim();
+      if (!name || !msg) return;
+
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+
+      const authorEl = document.createElement('div');
+      authorEl.className = 'wish-author';
+      authorEl.textContent = name;
+
+      const textEl = document.createElement('div');
+      textEl.className = 'wish-text';
+      textEl.textContent = msg;
+
+      item.appendChild(authorEl);
+      item.appendChild(textEl);
+      wishesList.prepend(item);
+
+      nameInput.value = '';
+      msgInput.value = '';
+    });
+  </script>
+</body>
+</html>
