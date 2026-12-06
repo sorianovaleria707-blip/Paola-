@@ -47,7 +47,6 @@
       position: relative;
     }
 
-    /* Ambient floating sparkles & butterflies */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -82,7 +81,6 @@
       }
     }
 
-    /* Tap burst sparkles */
     .tap-sparkle {
       position: fixed;
       pointer-events: none;
@@ -107,7 +105,6 @@
       }
     }
 
-    /* Welcome Envelope Overlay */
     .envelope-overlay {
       position: fixed;
       inset: 0;
@@ -216,7 +213,6 @@
       transform: scale(0.98);
     }
 
-    /* Sound toggle button */
     .music-btn {
       position: fixed;
       top: 16px;
@@ -244,7 +240,6 @@
       background: #ffffff;
     }
 
-    /* Main Container */
     .container {
       position: relative;
       z-index: 2;
@@ -272,7 +267,6 @@
       transform: translateY(0);
     }
 
-    /* Hero Section */
     .hero {
       text-align: center;
       padding: 40px 24px 36px;
@@ -357,7 +351,6 @@
       color: var(--text);
     }
 
-    /* Countdown */
     .section-title {
       font-family: 'Playfair Display', serif;
       font-size: 22px;
@@ -406,7 +399,6 @@
       margin-top: 6px;
     }
 
-    /* Parents & Godparents */
     .people-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -438,7 +430,6 @@
       color: var(--text);
     }
 
-    /* Events & Maps */
     .events-list {
       display: grid;
       gap: 16px;
@@ -542,7 +533,6 @@
       transform: translateY(-1px);
     }
 
-    /* Wishes Wall */
     .wish-form {
       display: grid;
       gap: 12px;
@@ -641,16 +631,13 @@
   </style>
 </head>
 <body>
-  <!-- Ambient floating icons -->
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
 
-  <!-- Music toggle -->
   <button class="music-btn" id="musicToggle" type="button" aria-label="Activar o pausar música">
     <span id="musicIcon">🎵</span>
     <span class="label" id="musicLabel">Música</span>
   </button>
 
-  <!-- Interactive Envelope Screen -->
   <div class="envelope-overlay" id="envelopeOverlay">
     <div class="envelope-box">
       <div class="butterfly-badge">🦋</div>
@@ -665,9 +652,7 @@
     </div>
   </div>
 
-  <!-- Main Invitation Content -->
   <main class="container">
-    <!-- Hero Card -->
     <section class="card hero visible">
       <span class="pill-tag">26 de Diciembre de 2026</span>
       <span class="crown-icon" aria-hidden="true">👑</span>
@@ -682,7 +667,6 @@
       </div>
     </section>
 
-    <!-- Countdown Card -->
     <section class="card" id="countdownCard">
       <h3 class="section-title">Cuenta Regresiva</h3>
       <p class="section-subtitle">Falta muy poco para comenzar la celebración</p>
@@ -706,7 +690,6 @@
       </div>
     </section>
 
-    <!-- Parents & Godparents Card -->
     <section class="card" id="familyCard">
       <h3 class="section-title">Con la bendición de</h3>
       <p class="section-subtitle">Quienes me acompañan e iluminan cada paso</p>
@@ -728,7 +711,6 @@
       </div>
     </section>
 
-    <!-- Itinerary & Locations Card -->
     <section class="card" id="eventsCard">
       <h3 class="section-title">Itinerario y Ubicaciones</h3>
       <p class="section-subtitle">Toca el botón de mapa para ver cómo llegar</p>
@@ -767,12 +749,11 @@
       </button>
     </section>
 
-    <!-- Wishes Wall Card -->
     <section class="card" id="wishesCard">
       <h3 class="section-title">Muro de Buenos Deseos</h3>
       <p class="section-subtitle">Déjale un mensaje bonito a Paola Yatziry</p>
 
-      <form class="wish-form" id="wishForm">
+      form class="wish-form" id="wishForm">
         <input
           class="wish-input"
           id="wishName"
@@ -803,7 +784,6 @@
   </main>
 
   <script>
-    // Floating ambient elements
     const ambientLayer = document.getElementById('ambientLayer');
     const symbols = ['✨', '🦋', '💜', '🌸', '✦'];
     for (let i = 0; i < 16; i++) {
@@ -817,7 +797,6 @@
       ambientLayer.appendChild(span);
     }
 
-    // Tap sparkle effect
     document.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button, a, input, textarea')) return;
       const spark = document.createElement('span');
@@ -829,7 +808,6 @@
       setTimeout(() => spark.remove(), 880);
     });
 
-    // Gentle music-box synthesizer using Web Audio API
     let audioCtx = null;
     let musicTimer = null;
     let isPlaying = false;
@@ -892,7 +870,6 @@
       else startMusic();
     });
 
-    // Open envelope
     const overlay = document.getElementById('envelopeOverlay');
     document.getElementById('openInviteBtn').addEventListener('click', () => {
       overlay.classList.add('opened');
@@ -900,7 +877,6 @@
       revealVisibleCards();
     });
 
-    // Scroll reveal
     const cards = document.querySelectorAll('.card');
     function revealVisibleCards() {
       const triggerBottom = window.innerHeight * 0.92;
@@ -914,7 +890,6 @@
     window.addEventListener('scroll', revealVisibleCards, { passive: true });
     revealVisibleCards();
 
-    // Countdown to Dec 26, 2026 at 3:00 PM
     const targetDate = new Date(2026, 11, 26, 15, 0, 0).getTime();
     function updateCountdown() {
       const now = Date.now();
@@ -933,7 +908,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Download calendar (.ics)
     document.getElementById('downloadIcsBtn').addEventListener('click', () => {
       const ics = [
         'BEGIN:VCALENDAR',
@@ -949,8 +923,7 @@
         'DESCRIPTION:Misa 3:00 PM en Parroquia Santiago Apóstol (Puerto, Coyotepec) y Recepción 5:00 PM.',
         'END:VEVENT',
         'END:VCALENDAR'
-      ].join('
-');
+      ].join('\r\n');
 
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -963,7 +936,6 @@
       URL.revokeObjectURL(url);
     });
 
-    // Wishes wall
     const wishForm = document.getElementById('wishForm');
     const wishesList = document.getElementById('wishesList');
 
